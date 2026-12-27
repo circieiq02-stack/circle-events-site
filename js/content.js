@@ -1,25 +1,39 @@
 window.CONTENT={
   "settings": {
-    "youtube": "",
+    "youtube": "https://www.youtube.com/@circleiq",
     "instagram": "https://instagram.com/circle_iq",
     "platform": "",
     "launch": "2026-12-27",
-    "whatsapp": "",
+    "whatsapp": "9647877815145",
     "year": "2027"
   },
   "sections": [
     {
+      "key": "teaser",
+      "name": "مقطع من الأنمي",
+      "open": 1,
+      "hint": "أول شي يطلع للضوء.",
+      "date": ""
+    },
+    {
       "key": "cast",
       "name": "الشخصيات",
-      "open": 1,
+      "open": 0,
       "hint": "كل واحد وقصته.",
       "date": ""
     },
     {
-      "key": "teaser",
-      "name": "نبذة من إنتاجنا",
+      "key": "anime",
+      "name": "الأنمي",
+      "open": 0,
+      "hint": "بغداد مثل ما عمرك ما شفتها.",
+      "date": ""
+    },
+    {
+      "key": "youtube",
+      "name": "قناة اليوتيوب",
       "open": 1,
-      "hint": "أول شي يطلع للضوء.",
+      "hint": "الحلقات كلها تنزل هناك.",
       "date": ""
     },
     {
@@ -30,10 +44,24 @@ window.CONTENT={
       "date": ""
     },
     {
-      "key": "anime",
-      "name": "الأنمي",
+      "key": "creators",
+      "name": "صنّاع المحتوى",
       "open": 0,
-      "hint": "الحلقات تنزل على قناة CIRCLE بيوتيوب.",
+      "hint": "ناس عدها شي تكوله.",
+      "date": ""
+    },
+    {
+      "key": "games",
+      "name": "فريق الألعاب",
+      "open": 0,
+      "hint": "الفريق اللي ورا سقوط بابل.",
+      "date": ""
+    },
+    {
+      "key": "game",
+      "name": "لعبة سقوط بابل",
+      "open": 1,
+      "hint": "إعلان اللعبة وطلب الفريق.",
       "date": ""
     },
     {
@@ -41,20 +69,6 @@ window.CONTENT={
       "name": "متجر CIRCLE",
       "open": 0,
       "hint": "الدائرة، بس تنلبس.",
-      "date": ""
-    },
-    {
-      "key": "youtube",
-      "name": "قناة اليوتيوب",
-      "open": 0,
-      "hint": "هناك راح تنعرض كل الحلقات.",
-      "date": ""
-    },
-    {
-      "key": "creators",
-      "name": "صنّاع المحتوى",
-      "open": 0,
-      "hint": "ناس عدها شي تكوله.",
       "date": ""
     },
     {
@@ -96,8 +110,9 @@ window.CONTENT={
   "items": [
     {
       "id": 1,
+      "hidden": 0,
       "kind": "teaser",
-      "title": "نبذة من إنتاجنا",
+      "title": "مقطع من الأنمي",
       "sub": "مقطع تجريبي، 15 ثانية. الحلقات قريباً على قناتنا بيوتيوب.",
       "num": "",
       "date": "",
@@ -109,268 +124,17 @@ window.CONTENT={
       "pages": []
     },
     {
-      "id": 3,
-      "kind": "cast",
-      "title": "نور الدين",
-      "sub": "مبرمج وصانع محتوى رياضي",
-      "num": "1",
+      "id": 24,
+      "hidden": 0,
+      "kind": "game",
+      "title": "سقوط بابل",
+      "sub": "لعبة عراقية من نوع Soulslike: التاريخ والأساطير والمعارك الملحمية. قيد التطوير، ونحتاج فريق يكمّلها ويانا.",
+      "num": "2027",
       "date": "",
       "time": "",
       "place": "",
       "url": "",
-      "img": "art/noor.webp",
-      "video": "",
-      "pages": [
-        "art/noor-body.webp",
-        "art/noor-x1.webp",
-        "art/noor-x2.webp",
-        "art/noor-x3.webp",
-        "art/noor-x4.webp",
-        "art/noor-x5.webp",
-        "art/noor-x6.webp",
-        "art/noor-x7.webp",
-        "art/noor-x8.webp",
-        "art/noor-x10.webp"
-      ]
-    },
-    {
-      "id": 4,
-      "kind": "cast",
-      "title": "عميق",
-      "sub": "مؤسس CIRCLE",
-      "num": "2",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/deep.webp",
-      "video": "",
-      "pages": [
-        "art/deep-body.webp",
-        "art/deep-x1.webp",
-        "art/deep-x2.webp",
-        "art/deep-x3.webp",
-        "art/deep-x4.webp",
-        "art/deep-x5.webp",
-        "art/deep-x6.webp",
-        "art/deep-x7.webp",
-        "art/deep-x8.webp",
-        "art/f-close.webp",
-        "art/f-defy.webp",
-        "art/f-charge.webp"
-      ]
-    },
-    {
-      "id": 5,
-      "kind": "cast",
-      "title": "تبارك",
-      "sub": "مونتيرة فيديو",
-      "num": "3",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/tabarak.webp",
-      "video": "",
-      "pages": [
-        "art/tabarak-body.webp",
-        "art/tabarak-x1.webp",
-        "art/tabarak-x2.webp",
-        "art/tabarak-x4.webp",
-        "art/tabarak-x5.webp",
-        "art/tabarak-x6.webp",
-        "art/tabarak-x7.webp",
-        "art/tabarak-x8.webp",
-        "art/tabarak-x9.webp"
-      ]
-    },
-    {
-      "id": 6,
-      "kind": "cast",
-      "title": "ياسين وسام",
-      "sub": "مونتير ريلز وموشن غرافيك",
-      "num": "4",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/yassin.webp",
-      "video": "",
-      "pages": [
-        "art/yassin-body.webp",
-        "art/yassin-x1.webp",
-        "art/yassin-x2.webp",
-        "art/yassin-x3.webp",
-        "art/yassin-x4.webp",
-        "art/yassin-x5.webp",
-        "art/yassin-x6.webp",
-        "art/yassin-x7.webp",
-        "art/yassin-x9.webp",
-        "art/f-crowd.webp"
-      ]
-    },
-    {
-      "id": 7,
-      "kind": "cast",
-      "title": "ريان",
-      "sub": "طبيبة أسنان",
-      "num": "5",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/rayan.webp",
-      "video": "",
-      "pages": [
-        "art/rayan-body.webp",
-        "art/rayan-x1.webp",
-        "art/rayan-x2.webp",
-        "art/rayan-x3.webp",
-        "art/rayan-x4.webp",
-        "art/rayan-x5.webp",
-        "art/rayan-x6.webp",
-        "art/rayan-x7.webp",
-        "art/rayan-x10.webp",
-        "art/f-crowd.webp"
-      ]
-    },
-    {
-      "id": 8,
-      "kind": "cast",
-      "title": "آية",
-      "sub": "مترجمة ولغوية",
-      "num": "6",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/aya.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 9,
-      "kind": "cast",
-      "title": "أحمد خالد",
-      "sub": "مهندس أمن سيبراني",
-      "num": "7",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/akhaled.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 10,
-      "kind": "cast",
-      "title": "عبدالله وضاح",
-      "sub": "مصوّر ومدرّب ومستشار",
-      "num": "8",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/awadhah.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 11,
-      "kind": "cast",
-      "title": "أحمد كاظم",
-      "sub": "مختص ذكاء اصطناعي",
-      "num": "9",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/akadhim.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 12,
-      "kind": "cast",
-      "title": "إبراهيم هادي",
-      "sub": "مهندس أنظمة مكافحة الحريق",
-      "num": "10",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/ibrahim.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 13,
-      "kind": "cast",
-      "title": "موستي",
-      "sub": "مهندس ميكانيك",
-      "num": "11",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/mousa.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 14,
-      "kind": "cast",
-      "title": "يوسف",
-      "sub": "إعلانات مدفوعة ومحاسبة",
-      "num": "12",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/youssef.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 15,
-      "kind": "cast",
-      "title": "البارون",
-      "sub": "صانع محتوى تحليلي",
-      "num": "13",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/baron.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 16,
-      "kind": "cast",
-      "title": "صديق",
-      "sub": "صانع محتوى",
-      "num": "14",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/sadeq.webp",
-      "video": "",
-      "pages": []
-    },
-    {
-      "id": 17,
-      "kind": "cast",
-      "title": "مريم عبد العزيز",
-      "sub": "مودل",
-      "num": "15",
-      "date": "",
-      "time": "",
-      "place": "",
-      "url": "",
-      "img": "art/maryam.webp",
+      "img": "art/babylon.webp",
       "video": "",
       "pages": []
     }
