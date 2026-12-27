@@ -13,12 +13,29 @@ const SEC=D.sections,isOpen=k=>!!SEC.find(s=>s.key===k)?.open,shut=SEC.filter(s=
 const dm=d=>d.slice(8)+'.'+d.slice(5,7),when=x=>x.kind==='chapter'&&x.pages.length||x.kind==='episode'&&(x.url||x.video)?'هسه':x.date&&left(x.date)>=0?dm(x.date):'قريباً';
 const lock='<svg viewBox="0 0 24 28" aria-hidden="true"><use href="#lock"/></svg>',soon=s=>s.date&&left(s.date)>=0?`يفتح ${left(s.date)===0?'اليوم':left(s.date)===1?'باجر':dm(s.date)}`:'قريباً';
 /* ---------- anime ---------- */
-let ep=1;
-function anime(play){const E=D.items.filter(x=>x.kind==='episode'),at=n=>E.find(x=>+x.num===n),x=at(ep),v=x&&yt(x.url),mv=x&&!v&&safe(x.video);const p=$('#player');p.className=play&&(v||mv)?'vid':'';
- if(play&&v)p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0" title="${esc(x.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
- else if(play&&mv){p.innerHTML=`<video src="${esc(mv)}" poster="${esc(safe(x.img))}" controls playsinline preload="auto" aria-label="${esc(x.title)}"></video>`;const q=p.firstChild;q.play().catch(()=>{});q.focus()}
- else{const n=x?.date?left(x.date):-1;p.innerHTML=`<img src="${esc(safe(x?.img)||window.ART['art/w-anime.webp'])}" alt=""><div class="in"><h3>${esc(x?x.title:'الحلقة '+ep)}</h3><p>${esc(x?x.sub:'عنوانها وموعدها نعلنهم بعدين.')}</p>${v||mv?'<button class="btn red" id="playv">شاهد</button>':`<p><b>${n>0?`باقي ${n} يوم على العرض`:n===0?'اليوم':'قريباً على قناتنا'}</b></p>`}</div>`}
- $('#eps').innerHTML=[1,2,3,4,5,6,7,8].map(n=>{const e=at(n);return `<li><button data-ep="${n}" aria-current="${n===ep}"><b>${String(n).padStart(2,'0')}</b><small>${e?(yt(e.url)||e.video?'شاهدها':e.date&&left(e.date)>=0?when(e):'قريباً'):'لاحقاً'}</small></button></li>`}).join('')}
+let ep=0;
+const episodeAt=n=>D.items.find(x=>x.kind==='episode'&&+x.num===n);
+const episodePlayable=e=>!!(isOpen('anime')&&e&&(yt(e.url)||safe(e.video)||safe(e.url))&&(!e.date||left(e.date)<=0));
+function anime(play=false){
+ const p=$('#player'),list=$('#eps');if(!p||!list)return;
+ const x=episodeAt(ep), playable=episodePlayable(x);p.hidden=!playable;
+ if(!playable)p.innerHTML='';
+ else{
+   const v=yt(x.url),mv=safe(x.video),u=safe(x.url),title=esc(x.title||'الحلقة '+ep);
+   p.className='vid';
+   p.innerHTML=v?'<iframe src="https://www.youtube-nocookie.com/embed/'+v+'?autoplay='+(play?'1':'0')+'&rel=0" title="'+title+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':mv?'<video src="'+esc(mv)+'" poster="'+esc(safe(x.img))+'" controls playsinline preload="metadata" aria-label="'+title+'"></video>':'<div class="in"><h3>'+title+'</h3><a class="btn red" href="'+esc(u)+'" target="_blank" rel="noopener">شاهد الحلقة</a></div>';
+ }
+ list.innerHTML=Array.from({length:8},(_,i)=>i+1).map(n=>{
+   const e=episodeAt(n),available=episodePlayable(e),name='الحلقة '+n;
+   return '<li><button type="button" class="episode-card '+(available?'episode-open':'episode-locked')+'" '+(available?'data-ep="'+n+'" aria-current="'+(n===ep)+'"':'disabled aria-label="'+name+'، مقفولة"')+'><span class="episode-icon">'+(available?sym('teaser'):lock)+'</span><span class="episode-num" dir="ltr">'+String(n).padStart(2,'0')+'</span><b>'+name+'</b><small>'+(available?'شاهد الحلقة':e?.date&&left(e.date)>0?esc(when(e)):'مقفولة')+'</small></button></li>';
+ }).join('');
+}
+/* Keep the original teaser in the anime room; never load a video on the homepage. */
+function teaserContent(t){
+ if(!isOpen('teaser')||!t)return '<p class="none">المقطع قريباً.</p>';
+ const v=safe(t.video),u=safe(t.url),im=safe(t.img);
+ return (v?'<video class="m-room-media" controls playsinline preload="none" '+(im?'poster="'+esc(im)+'"':'')+' src="'+esc(v)+'" aria-label="'+esc(t.title||'مقطع الأنمي')+'"></video>':u?'<a class="btn red" href="'+esc(u)+'" target="_blank" rel="noopener">شاهد المقطع</a>':im?'<img class="m-room-media" src="'+esc(im)+'" alt="'+esc(t.title||'مقطع الأنمي')+'">':'<p class="none">المقطع قريباً.</p>')+(t.sub?'<p class="big teaser-note">'+esc(t.sub)+'</p>':'');
+}
 /* ---------- manga ---------- */
 const chapters=()=>D.items.filter(x=>x.kind==='chapter').sort((a,b)=>+a.num-+b.num);
 function manga(){$('#chapters').innerHTML=chapters().map(x=>`<li><div><h3>${esc(x.title)}</h3><p>${esc(x.sub)}</p></div>${x.pages.length?`<button class="btn" data-read="${x.id}">اقرأ</button>`:`<b>${when(x)}</b>`}</li>`).join('')||'<li><p>أول فصل ينزل هنا قريباً.</p></li>';const c=chapters().find(x=>x.pages.length);$('#openbook').hidden=!c;$('#openbook').dataset.read=c?c.id:'';if(c){const [a,b]=$$('#openbook img');b.src=c.pages[0];a.src=c.pages[1]||c.pages[0]}}
@@ -36,7 +53,7 @@ function person(i){wi=(i+PPL.length)%PPL.length;const x=PPL[wi];hit('c:'+x.id);c
 const big=p=>{$('#wf').innerHTML=`<img src="${esc(p)}" alt="${esc(PPL[wi].title)}" draggable="false">`;$$('#wg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p))};
 /* ---------- sections that the admin has opened ---------- */
 const B={manga:()=>`<div class="w mg"><div class="book"><button id="openbook" aria-label="اقرأ أول فصل"><img alt=""><img alt="غلاف الفصل"></button></div><div><h2>المانغا</h2><p class="big">تنقرا من اليمين لليسار. اسحب بإصبعك، أو استخدم الأسهم.</p><ul id="chapters"></ul></div></div>`,
- anime:()=>`<div class="w"><div class="h"><h2>الأنمي</h2><p>الموسم الأول 8 حلقات، والقصة ببغداد.</p></div><div id="player"></div><ol id="eps" aria-label="حلقات الموسم الأول"></ol></div>`,
+ anime:()=>`<div class="w anime-room"><div class="h"><h2>الأنمي العراقي</h2><p>الموسم الأول · 8 حلقات</p></div><div class="anime-preview"><div class="anime-preview-heading"><h3>المقطع التجريبي</h3>${hasT?'<span class="status active"><i></i>متاح الآن</span>':'<span class="status">قريباً</span>'}</div>${teaserContent(TE)}</div><div class="episode-heading"><h3>حلقات الموسم الأول</h3><span class="episode-hint">${Array.from({length:8},(_,i)=>episodePlayable(episodeAt(i+1))).some(Boolean)?'الحلقات المتاحة':lock+'الحلقات مقفولة'}</span></div><div id="player" hidden></div><ol id="eps" aria-label="حلقات الموسم الأول"></ol></div>`,
  youtube:()=>{const y=safe(D.settings.youtube);return `<div class="w"><h2>قناة اليوتيوب</h2><p class="big">الحلقات الكاملة والمقاطع الحصرية تنزل هناك أول.</p><br>${y?`<a class="btn red" href="${esc(y)}" target="_blank" rel="noopener">اشترك بالقناة</a>`:'<p class="none">رابط القناة ينزل هنا قريباً.</p>'}</div>`},
  studio:L=>`<div class="w"><h2>استوديو CIRCLE للإنتاج</h2><div class="stg"><p class="big">ملامح الشخصيات ثابتة من أول لقطة لآخر حلقة، وإذا تغيّر وجه، تنعاد اللقطة.</p><ol id="steps">${L.sort((a,b)=>a.num-b.num).map((x,i)=>`<li><i>${i+1}</i><b>${esc(x.title)}</b><p>${esc(x.sub)}</p></li>`).join('')}</ol></div></div>`};
 const cards=(s,L)=>`<div class="w"><div class="h"><h2>${esc(s.name)}</h2><p>${esc(s.hint)}</p></div>${L.length?`<div class="cards">${L.map(x=>`<article>${safe(x.img)?`<img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy">`:''}<h3 dir="auto">${esc(x.title)}</h3><p>${esc([x.date&&x.date.split('-').reverse().join('.'),x.time&&'الساعة '+x.time,safe(x.url)?'':x.place].filter(Boolean).join(' · '))}</p><p>${esc(x.sub)}</p>${safe(x.url)?`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener"><span dir="auto">${esc(x.place||'التفاصيل')}</span></a>`:''}</article>`).join('')}</div>`:'<p class="none">ماكو شي معلن هسه. أول شي ينزل يطلع هنا.</p>'}</div>`;
@@ -61,7 +78,15 @@ $('#pf').addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(
 }
 /* ---------- rooms: what is behind a door once the admin opens it ---------- */
 const HOMEOF={episode:'anime',chapter:'manga'};
-function room(k){const s=SEC.find(x=>x.key===k);if(!s?.open)return;$('#rm').innerHTML=(B[k]||(l=>cards(s,l)))(D.items.filter(x=>(HOMEOF[x.kind]||x.kind)===k));$('#room .rb span').textContent=s.name;if(k==='anime')anime();if(k==='manga')manga();$('#room').showModal();$('#room').scrollTop=0}
+function room(k){
+ if(k==='teaser')k='anime';
+ const s=SEC.find(x=>x.key===k),available=k==='anime'?(isOpen('anime')||isOpen('teaser')):!!s?.open;
+ if(!available)return;
+ $('#rm').innerHTML=(B[k]||(l=>cards(s,l)))(D.items.filter(x=>(HOMEOF[x.kind]||x.kind)===k));
+ $('#room .rb span').textContent=k==='anime'?'الأنمي العراقي':s.name;
+ if(k==='anime'){ep=0;anime()}if(k==='manga')manga();
+ $('#room').showModal();$('#room').scrollTop=0;
+}
 $('#room').addEventListener('close',()=>$('#rm').innerHTML='');$('#ox').onclick=()=>$('#room').close();$('#fx').onclick=()=>$('#form').close();
 const TE=D.items.filter(x=>x.kind==='teaser').at(-1),hasT=!!(TE&&isOpen('teaser')),P=SEC.find(s=>s.key==='partners');
 /* these are always announced, locked or not; any other section appears once the admin opens it */
@@ -83,7 +108,7 @@ const wm=l=>`https://wa.me/${D.settings.whatsapp}?text=${encodeURIComponent(`م�
  $('#rz').onclick=()=>{const z=$('#rp').classList.toggle('zoom');$('#rz').setAttribute('aria-pressed',z)};
  document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.mRoom){room(d.mRoom)}
-  else if(d.read)read(d.read);else if(d.ep){ep=+d.ep;anime()}else if(b.id==='playv')anime(true);
+  else if(d.read)read(d.read);else if(d.ep&&episodePlayable(episodeAt(+d.ep))){ep=+d.ep;anime(true)}
   else if('form' in d){if(!P?.open)return;const form=$('#form');if(d.form){const el=$('#pf input[value="'+d.form+'"]');if(el)el.checked=true}if(document.body.dataset.page==='partners'){$('#pbox').scrollIntoView({behavior:'auto',block:'start'});$('#f-name')?.focus({preventScroll:true})}else form.showModal()}
   else if('w' in d&&PPL.length){WH.showModal();person(+d.w)}else if(d.p)big(d.p)
  });
@@ -99,25 +124,37 @@ const labels={teaser:'مقطع الأنمي',cast:'الشخصيات',anime:'ال
 const en={teaser:'TEASER',anime:'ANIME',cast:'CAST',youtube:'YOUTUBE',manga:'MANGA',creators:'CREATORS',games:'GAME TEAM',game:'FALL OF BABYLON',store:'STORE',studio:'STUDIO',youth:'YOUTH',youtubers:'YOUTUBERS',events:'EVENTS',partners:'PARTNERS'};
 const art={teaser:'art/teaser.webp',anime:'art/w-anime.webp',cast:'art/w-anime.webp',youtube:'art/w-youtube.webp',manga:'art/w-manga.webp',creators:'art/creators-2027.webp',games:'art/games-2027.webp',game:'art/babylon.webp',store:'art/s-store.webp',studio:'art/s-studio.webp',youth:'art/s-youth.webp',youtubers:'art/s-youtubers.webp',events:'art/s-events.webp'};
 const group={teaser:'anime',anime:'anime',cast:'anime',youtube:'anime',manga:'anime',creators:'teams',games:'teams',game:'teams',studio:'teams',youtubers:'teams',store:'events',youth:'events',events:'events'};
-const order=['teaser','anime','youtube','game','manga','creators','games','cast','studio','store','youth','youtubers','events'];
-const catalog=order.map(sec).filter(Boolean);
-const status=s=>s.open?'متاح الآن':soonY(s);
-const cardImg=s=>{const item=D.items.filter(x=>(HOMEOF[x.kind]||x.kind)===s.key&&safe(x.img)).at(-1);return s.open&&item?safe(item.img):art[s.key]||'';};
+const order=['anime','youtube','game','manga','creators','games','cast','studio','store','youth','youtubers','events'];
+const catalog=order.map(k=>{
+ const ss=sec(k);if(!ss)return null;
+ if(k!=='anime')return ss;
+ return {...ss,open:isOpen('anime')||isOpen('teaser'),hint:hasT?'المقطع التجريبي والحلقات في مكان واحد.':ss.hint};
+}).filter(Boolean).sort((a,b)=>Number(!!b.open)-Number(!!a.open));
+const openCatalog=catalog.filter(s=>s.open),closedCatalog=catalog.filter(s=>!s.open);
+const primary=new Set(['anime','youtube','game','manga','creators','games']);
+const layered={anime:'art/w-anime-f.webp',youtube:'art/w-youtube-f.webp',manga:'art/w-manga-f.webp'};
+const status=s=>s.open?(s.key==='anime'&&hasT&&!Array.from({length:8},(_,i)=>episodePlayable(episodeAt(i+1))).some(Boolean)?'المقطع متاح':'متاح الآن'):soonY(s);
+const cardImg=s=>{if(layered[s.key])return art[s.key];const item=D.items.filter(x=>(HOMEOF[x.kind]||x.kind)===s.key&&safe(x.img)).at(-1);return s.open&&item?safe(item.img):art[s.key]||'';};
+const cardPicture=(s,img)=>'<img class="card-bg" src="'+esc(img)+'" loading="lazy" decoding="async" width="1672" height="941" alt="">'+(layered[s.key]?'<img class="card-figure figure-'+esc(s.key)+'" src="'+esc(layered[s.key])+'" loading="lazy" decoding="async" width="1672" height="941" alt="">':'');
 const intro=s=>'<span class="card-ico">'+icon(s.key)+'</span><span class="status '+(s.open?'active':'')+'">'+(s.open?'<i></i>':lock)+esc(status(s))+'</span>';
 function mediaCard(s,featured=false){const n=labels[s.key]||s.name, img=cardImg(s), url=s.key==='youtube'&&safe(D.settings.youtube);
- const body='<div class="media-top">'+(img?'<img src="'+esc(img)+'" loading="lazy" decoding="async" width="960" height="540" alt="">':'')+'<div class="card-overlay"></div><div class="card-top">'+intro(s)+'</div><span class="card-en" dir="ltr">'+esc(en[s.key]||'CIRCLE')+'</span></div><div class="card-info"><div><h3>'+esc(n)+'</h3><p>'+esc(s.hint)+'</p></div><span class="card-arrow">'+(s.open?icon('arrow'):lock)+'</span></div>';
- const cls='media-card '+(s.open?'is-open':'is-locked')+(featured?' featured':'');
+ const body='<div class="media-top">'+(img?cardPicture(s,img):'')+'<div class="card-overlay"></div><div class="card-top">'+intro(s)+'</div><span class="card-en" dir="ltr">'+esc(en[s.key]||'CIRCLE')+'</span></div><div class="card-info"><div><h3>'+esc(n)+'</h3><p>'+esc(s.hint)+'</p></div><span class="card-arrow">'+(s.open?icon('arrow'):lock)+'</span></div>';
+ const cls='media-card card-'+esc(s.key)+' '+(s.open?'is-open':'is-locked')+(featured?' featured':'');
  if(!s.open)return '<article class="'+cls+'" data-group="'+esc(group[s.key]||'events')+'" aria-label="'+esc(n+'، '+status(s))+'">'+body+'</article>';
  return url?'<a class="'+cls+'" data-group="'+esc(group[s.key]||'events')+'" href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(n)+'">'+body+'</a>':'<button class="'+cls+'" type="button" data-group="'+esc(group[s.key]||'events')+'" data-m-room="'+esc(s.key)+'">'+body+'</button>';
 }
 function miniCard(s){const n=labels[s.key]||s.name, inner='<span class="mini-icon">'+icon(s.key)+'</span><div><strong>'+esc(n)+'</strong><span>'+esc(status(s))+'</span></div><span class="mini-arrow">'+(s.open?icon('arrow'):lock)+'</span>';
  return s.open?(s.key==='youtube'&&safe(D.settings.youtube)?'<a class="mini-card on" href="'+esc(D.settings.youtube)+'" target="_blank" rel="noopener">'+inner+'</a>':'<button class="mini-card on" data-m-room="'+esc(s.key)+'">'+inner+'</button>'):'<div class="mini-card" aria-label="'+esc(n+'، '+status(s))+'">'+inner+'</div>';
 }
-const home='<section class="hero" aria-label="واجهة CIRCLE EVENTS"><div class="hero-art"><img src="art/key-back.webp" alt="" width="1672" height="941" fetchpriority="high"><img class="hero-cut" src="art/key-noor.webp" alt="نور من أنمي سيركل فوق بغداد" width="1672" height="941" fetchpriority="high"></div><div class="hero-shade"></div><div class="hero-inner"><div class="hero-title"><h1 dir="ltr">CIRCLE<span>EVENTS</span></h1><p>أنمي سيركل</p><div class="hero-actions">'+(P?.open?(WA?href(WA,'btn red','واتساب',wai+'راسلنا واتساب'):'<a class="btn red" href="partners.html">تعاون ويانا</a>')+'<a class="btn line" href="partners.html#sponsor">'+icon('sponsor')+'الراعي الرسمي</a>':'')+(hasT?'<button class="btn line hero-teaser" data-m-room="teaser">'+icon('teaser')+'شوف المقطع</button>':'')+'</div></div><a class="scroll-cue" href="#explore">'+icon('down')+'<span>استكشف</span></a></div></section>'+
- '<section class="section container" id="explore"><div class="section-head"><div><span class="eyebrow">EXPLORE CIRCLE</span><h2>عالم سيركل</h2></div><a class="text-link" href="world.html">كل المشاريع '+icon('arrow')+'</a></div><div class="media-grid home-grid">'+catalog.slice(0,7).map((s,i)=>mediaCard(s,i===0)).join('')+'</div></section>'+
- '<section class="section container more-section"><div class="section-head"><div><h2>باقي الأقسام</h2></div><a class="text-link" href="world.html">استكشف أكثر '+icon('arrow')+'</a></div><div class="mini-grid">'+catalog.slice(7).map(miniCard).join('')+'</div></section>'+
- (P?.open?'<section class="join-strip container"><div class="join-box"><div><span class="eyebrow">PARTNERSHIPS</span><h2>كن جزءاً من الدائرة.</h2><p>التعاون، الرعاية، التمويل والإنتاج.</p></div><a class="btn red" href="partners.html">تعاون ويانا '+icon('arrow')+'</a></div></section>':'');
-const world='<section class="page-intro container"><div class="intro-panel world-intro"><div><span class="eyebrow">CIRCLE WORLD</span><h1>عالم سيركل<span>.</span></h1><p>الأنمي، المانغا، الألعاب والمحتوى الإبداعي.</p></div><div class="intro-art" aria-hidden="true"></div></div></section><section class="section container world-section"><div class="section-head"><h2>المشاريع والأقسام</h2></div><div class="filter-row" role="group" aria-label="تصفية الأقسام"><button class="filter on" data-filter="all" aria-pressed="true">الكل</button><button class="filter" data-filter="anime" aria-pressed="false">'+icon('anime')+'الأنمي والمانغا</button><button class="filter" data-filter="teams" aria-pressed="false">'+icon('games')+'الفرق والمشاريع</button><button class="filter" data-filter="events" aria-pressed="false">'+icon('events')+'الفعاليات والمتجر</button></div><div class="media-grid catalog-grid">'+catalog.map(s=>mediaCard(s)).join('')+'</div></section>';
+const home='<section class="hero" aria-label="واجهة CIRCLE EVENTS"><div class="hero-art"><img src="art/key-back.webp" alt="" width="1672" height="941" fetchpriority="high"><img class="hero-cut" src="art/key-noor.webp" alt="نور من أنمي سيركل فوق بغداد" width="1672" height="941" fetchpriority="high"></div><div class="hero-shade"></div><div class="hero-inner"><div class="hero-title"><h1 dir="ltr">CIRCLE<span>EVENTS</span></h1><p>أنمي سيركل</p><div class="hero-actions">'+(P?.open?(WA?href(WA,'btn red','واتساب',wai+'راسلنا واتساب'):'<a class="btn red" href="partners.html">تعاون ويانا</a>')+'<a class="btn line" href="partners.html#sponsor">'+icon('sponsor')+'الراعي الرسمي</a>':'')+(hasT?'<button class="btn line hero-teaser" data-m-room="anime">'+icon('teaser')+'شوف المقطع</button>':'')+'</div></div><a class="scroll-cue" href="#explore">'+icon('down')+'<span>استكشف</span></a></div></section>'+
+ '<section class="section container" id="explore"><div class="section-head"><div><span class="eyebrow">EXPLORE CIRCLE</span><h2>عالم سيركل</h2></div><a class="text-link" href="world.html">كل المشاريع '+icon('arrow')+'</a></div>'+ 
+ (openCatalog.length?'<div class="group-heading"><h3><i></i>متاح الآن</h3></div><div class="media-grid home-grid home-open-grid'+(openCatalog.length===3?' three-open':'')+'">'+openCatalog.map(s=>mediaCard(s,s.key==='anime')).join('')+'</div>':'')+'</section>'+
+ (P?.open?'<section class="join-strip compact-join container"><div class="join-box"><div><span class="eyebrow">PARTNERSHIPS</span><h2>كن جزءاً من الدائرة.</h2><p>التعاون والرعاية والتمويل والإنتاج.</p></div><a class="btn red" href="partners.html">تعاون ويانا '+icon('arrow')+'</a></div></section>':'')+
+ (closedCatalog.length?'<section class="section container coming-section"><div class="section-head"><div><span class="eyebrow">COMING SOON</span><h2>قريباً</h2></div><span class="closed-label">'+lock+'الأقسام المغلقة</span></div>'+
+ (closedCatalog.some(s=>primary.has(s.key))?'<div class="media-grid home-grid home-closed-grid">'+closedCatalog.filter(s=>primary.has(s.key)).map(s=>mediaCard(s)).join('')+'</div>':'')+
+ (closedCatalog.some(s=>!primary.has(s.key))?'<div class="mini-grid closed-mini">'+closedCatalog.filter(s=>!primary.has(s.key)).map(miniCard).join('')+'</div>':'')+'</section>':'');
+const catalogGroup=(list,type,title)=>list.length?'<div class="catalog-group" data-catalog-group="'+type+'"><div class="group-heading"><h3>'+(type==='open'?'<i></i>':lock)+title+'</h3></div><div class="media-grid catalog-grid">'+list.map(s=>mediaCard(s)).join('')+'</div></div>':'';
+const world='<section class="page-intro container"><div class="intro-panel world-intro"><div><span class="eyebrow">CIRCLE WORLD</span><h1>عالم سيركل<span>.</span></h1><p>الأنمي، المانغا، الألعاب والمحتوى الإبداعي.</p></div><div class="intro-art" aria-hidden="true"></div></div></section><section class="section container world-section"><div class="section-head"><h2>المشاريع والأقسام</h2></div><div class="filter-row" role="group" aria-label="تصفية الأقسام"><button class="filter on" data-filter="all" aria-pressed="true">الكل</button><button class="filter" data-filter="anime" aria-pressed="false">'+icon('anime')+'الأنمي والمانغا</button><button class="filter" data-filter="teams" aria-pressed="false">'+icon('games')+'الفرق والمشاريع</button><button class="filter" data-filter="events" aria-pressed="false">'+icon('events')+'الفعاليات والمتجر</button></div>'+catalogGroup(openCatalog,'open','متاح الآن')+catalogGroup(closedCatalog,'closed','قريباً')+'</section>';
 const partnerDesc={sponsor:'رعاية رسمية لمشاريع سيركل.',funding:'دعم الأفكار والمشاريع الإبداعية.',ops:'تعاون في الإدارة والتشغيل.',private:'تعاون مع الشركات والقطاع الخاص.',ads:'إعلانات وحملات محتوى.',creator:'تعاون في صناعة المحتوى.',production:'إنتاج الأنمي والمحتوى.',team:'المساهمة بتطوير سقوط بابل.',other:'شاركنا فكرتك.'};
 const partners='<section class="page-intro container"><div class="intro-panel partners-intro"><div><span class="eyebrow">PARTNERSHIPS</span><h1>كن جزءاً من<br>الدائرة<span>.</span></h1><p>نربط الأفكار بالناس اللي تقدر تحققها.</p>'+(P?.open&&WA?href(WA,'btn red','تواصل واتساب',wai+'تواصل واتساب'):'')+'</div><div class="partner-mark" aria-hidden="true"><svg viewBox="0 0 1331 1494"><use href="#logo"/></svg></div></div></section>'+
  (P?.open?'<section class="section container partners-section" id="sponsor"><div class="section-head"><h2>شلون نتعاون؟</h2></div><div class="partner-grid">'+TY.map(([k,l])=>'<button class="partner-card" type="button" data-form="'+esc(k)+'"><span class="mini-icon">'+icon(k==='team'?'games':k)+'</span><h3>'+esc(l)+'</h3><p>'+esc(partnerDesc[k]||'')+'</p><span class="partner-action">'+icon('arrow')+'</span></button>').join('')+'</div></section><section class="section container form-section" id="request"><div class="section-head"><h2>طلب تعاون</h2></div><div id="formSlot"></div></section>':'<section class="section container"><div class="locked-panel">'+lock+'<h2>التعاون والرعاية قريباً</h2><p>'+esc(P?.hint||'')+'</p></div></section>');
@@ -128,7 +165,7 @@ $$('[data-nav]').forEach(a=>{a.insertAdjacentHTML('afterbegin',icon(a.dataset.na
 $('#headSocial').innerHTML=href(D.settings.instagram,'icon-btn','إنستغرام',icon('instagram'))+(isOpen('youtube')?href(D.settings.youtube,'icon-btn','يوتيوب',icon('youtube')):'');
 $('#siteFooter').innerHTML='<div class="container footer-main"><div><a class="brand" href="index.html"><svg viewBox="0 0 1331 1494" aria-hidden="true"><use href="#logo"/></svg><b>CIRCLE <span>EVENTS</span></b></a><p class="foot-tag" dir="ltr">Everything Connects.</p></div><div class="footer-links"><a href="index.html">الرئيسية</a><a href="world.html">عالم سيركل</a><a href="partners.html">التعاون</a><a href="circle.html">عن سيركل</a></div><div class="footer-social">'+href(D.settings.instagram,'icon-btn','إنستغرام',icon('instagram'))+(isOpen('youtube')?href(D.settings.youtube,'icon-btn','يوتيوب',icon('youtube')):'')+(P?.open&&WA?href(WA,'icon-btn','واتساب',wai):'')+'</div></div><div class="container footer-line"><span>© CIRCLE EVENTS</span><span>بغداد · العراق</span></div>';
 if(P?.open){if(pageKey==='partners')$('#formSlot').append($('#pbox'));startForm();}
-if(pageKey==='world'){const filters=$$('.filter'),cards=$$('.catalog-grid > [data-group]');filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(f=>{f.classList.toggle('on',f===b);f.setAttribute('aria-pressed',String(f===b))});cards.forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.group!==b.dataset.filter)}));}
+if(pageKey==='world'){const filters=$$('.filter'),cards=$$('.catalog-grid > [data-group]');filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(f=>{f.classList.toggle('on',f===b);f.setAttribute('aria-pressed',String(f===b))});cards.forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.group!==b.dataset.filter);$$('[data-catalog-group]').forEach(g=>g.hidden=![...g.querySelectorAll('.media-card')].some(c=>!c.hidden))}));}
 if(pageKey==='partners'&&location.hash==='#sponsor'&&P?.open) requestAnimationFrame(()=>$('#sponsor')?.scrollIntoView({block:'start',behavior:'auto'}));
 // Short CSS-only interactions: no parallax, render loop, or automatic media.
 // Desktop entry animation only, honour reduced motion; mobile is immediately painted.
@@ -136,4 +173,10 @@ if(!calm&&matchMedia('(min-width: 900px) and (pointer: fine)').matches&&'Interse
   const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('entered');observer.unobserve(e.target)}}),{threshold:.1});
   $$('.media-card,.mini-card,.partner-card,.about-card').forEach(x=>{x.classList.add('reveal');observer.observe(x)});
 }
+const hero=$('.hero');
+if(hero&&!calm&&'IntersectionObserver'in window){
+ const motion=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('hero-paused',!e.isIntersecting)),{threshold:.03});
+ motion.observe(hero);
+}
+
 }

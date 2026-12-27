@@ -27,3 +27,71 @@ dialog{background:#0d0d10;color:#fff;border:0;margin:auto;padding:0;width:min(10
 }
 @media(max-width:360px){.container,.w{padding-inline:12px}.site-header nav a{font-size:11px;gap:3px}.site-header nav a svg{width:13px;height:13px}.card-info h3{font-size:14px}.card-info p{font-size:11px}.card-info{padding:9px}.mini-card{padding:9px;gap:5px}.mini-card .mini-icon{width:30px;height:30px}.mini-card strong{font-size:12px}.status{font-size:9px}.hero-actions .btn{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* Original artwork: every landscape keeps its matching foreground layer. */
+.media-top .card-bg,.media-top .card-figure{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.media-top .card-bg{z-index:0}.media-top .card-figure{z-index:1;pointer-events:none}.media-top .card-overlay{z-index:2}.media-top .card-top,.media-top .card-en{z-index:3}
+.card-anime .media-top>img,.card-cast .media-top>img{object-position:28% 44%}
+.card-youtube .media-top>img{object-position:78% 45%}
+.card-manga .media-top>img{object-position:86% 40%}
+.card-anime .card-overlay,.card-manga .card-overlay,.card-youtube .card-overlay{background:linear-gradient(0deg,#08080bcc 0%,#08080b08 45%,#08080b55 100%)}
+.world-intro .intro-art{background-image:linear-gradient(270deg,#0d0d10ee 8%,#0d0d10a8 42%,#0d0d1010),url(../art/w-anime-f.webp),url(../art/w-anime.webp);background-position:center,center 38%,center 38%;background-size:cover,cover,cover}
+/* Available projects first; locked projects stay in a separate section. */
+.group-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}
+.group-heading h3{display:flex;align-items:center;gap:8px;color:#d9d9df;font-size:17px;line-height:1.3}
+.group-heading h3 i{height:8px;width:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #ed102824}
+.group-heading h3 svg,.closed-label svg{width:14px;height:15px;color:#9a9aa1}
+.closed-label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;flex:none}
+.catalog-group+.catalog-group{margin-top:36px}.closed-mini{margin-top:16px}
+.compact-join{padding-block:0 8px}.compact-join .join-box{padding-block:clamp(19px,2.4vw,30px)}.compact-join .join-box h2{font-size:clamp(24px,3.1vw,37px)}
+.coming-section{padding-bottom:46px}.home-grid .featured{grid-column:auto}
+@media(min-width:761px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-grid .media-top{height:clamp(175px,19vw,250px)}}
+/* One anime room: teaser + explicitly locked episodes until the admin releases them. */
+.anime-preview{border:1px solid #34343b;background:#131316;border-radius:12px;padding:clamp(12px,2vw,20px)}
+.anime-preview-heading,.episode-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.anime-preview-heading h3,.episode-heading h3{font-size:clamp(19px,2.2vw,26px);line-height:1.3}
+.anime-preview .teaser-note{margin:12px 0 0;font-size:14px;line-height:1.65}
+.episode-heading{margin-top:27px;margin-bottom:12px}
+.episode-hint{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.episode-hint svg{width:13px;height:14px}
+#eps{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:0;list-style:none}
+#eps .episode-card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:6px;text-align:right;position:relative;width:100%;min-height:126px;border-radius:9px;padding:14px;border:1px solid #35353c;background:#19191d;overflow:hidden}
+#eps .episode-locked:disabled{opacity:1;cursor:default;color:#a7a7b0}
+#eps .episode-icon{position:absolute;top:13px;left:14px;color:#9999a5;width:20px;height:22px}
+#eps .episode-icon svg{height:100%;width:100%}
+#eps .episode-num{font:400 35px/1 Anton,Impact,sans-serif;color:#c1c1c9}
+#eps .episode-card b{font:700 15px/1.4 Plex,Tahoma,sans-serif;color:#e5e5e9}
+#eps .episode-card small{font-size:12px;color:#a0a0a9}
+#eps .episode-open{border-color:#84323e;cursor:pointer;background:#24141a;color:#fff}
+#eps .episode-open .episode-icon,#eps .episode-open .episode-num,#eps .episode-open small{color:var(--red2)}
+#eps .episode-open[aria-current=true]{border-color:var(--red2);background:#39151f}
+.anime-room #player{margin:0 0 14px}
+@media(max-width:760px){
+ .home-grid .featured{grid-column:auto}.home-open-grid.three-open .featured{grid-column:1/-1}
+ .home-open-grid.three-open .featured .media-top{height:auto;aspect-ratio:1.9}
+ .home-open-grid.three-open .featured .card-info{min-height:64px}
+ .group-heading{margin-bottom:10px}.group-heading h3{font-size:15px}.closed-label{font-size:11px}
+ .coming-section{padding-top:22px;padding-bottom:32px}.closed-mini{margin-top:12px}.compact-join{padding-top:0;padding-bottom:6px}
+ .compact-join .join-box{gap:12px;padding:17px}
+ .compact-join .join-box h2{font-size:23px}.compact-join .join-box p{font-size:13px}
+ #eps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #eps .episode-card{min-height:111px;padding:12px}
+ #eps .episode-num{font-size:31px}
+ .anime-preview-heading h3,.episode-heading h3{font-size:18px}
+ .world-intro .intro-art{background-image:linear-gradient(270deg,#0d0d10eb 8%,#0d0d1077 65%,#0d0d1020),url(../art/w-anime-f.webp),url(../art/w-anime.webp);background-position:center,center,center;background-size:cover,cover,cover}
+}
+/* Cinematic hero motion is compositor-only and paused when not on screen. */
+@keyframes circleSceneDrift{from{transform:scale(1.018) translate3d(0,0,0)}to{transform:scale(1.065) translate3d(-.45%,.15%,0)}}
+@keyframes circleNoorDrift{from{transform:scale(1.022) translate3d(0,0,0)}to{transform:scale(1.055) translate3d(.65%,-.18%,0)}}
+@keyframes circleTitleRise{from{opacity:.25;transform:translate3d(0,13px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero-art img{transform-origin:62% 44%;animation:circleSceneDrift 12s ease-in-out infinite alternate;backface-visibility:hidden}
+.hero-art .hero-cut{animation-name:circleNoorDrift;animation-duration:10s}
+.hero-title h1,.hero-title p,.hero-actions{animation:circleTitleRise .7s var(--ease) both}
+.hero-title p{animation-delay:.12s}.hero-actions{animation-delay:.2s}
+.hero.hero-paused .hero-art img{animation-play-state:paused}
+@media(max-width:760px){
+ @keyframes circleSceneDrift{from{transform:scale(1.012) translate3d(0,0,0)}to{transform:scale(1.045) translate3d(-.35%,.1%,0)}}
+ @keyframes circleNoorDrift{from{transform:scale(1.018) translate3d(0,0,0)}to{transform:scale(1.052) translate3d(.45%,-.1%,0)}}
+ .hero-art img{animation-duration:11s}.hero-art .hero-cut{animation-duration:9s}
+}
+@media(prefers-reduced-motion:reduce){.hero-art img,.hero-title h1,.hero-title p,.hero-actions{animation:none!important;transform:none!important;opacity:1!important}}
