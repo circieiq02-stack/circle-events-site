@@ -3,7 +3,8 @@
 <meta name="claude:search" content="Cinematic website for CIRCLE EVENTS, an independent Iraqi creative site: a dark Baghdad key visual titled CIRCLE EVENTS, an anime test clip, a line-up of fifteen characters, locked scenes for the anime, YouTube channel, manga, creators and games team, an advert for the game Fall of Babylon, and partnership icons that open WhatsApp. Full-screen scenes driven by scrolling. Arabic, black with red.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="موقع مستقل للفعاليات والمحتوى الإبداعي من CIRCLE. المانغا والأنمي وقناة اليوتيوب قريباً."><meta name="theme-color" content="#050507">
 <meta property="og:title" content="CIRCLE EVENTS"><meta property="og:description" content="عالم سيركل بمكان واحد."><meta property="og:type" content="website">
-<link rel="icon" href="art/icon.png?v=html20261227"><style>@font-face{font-family:Anton;src:url(fonts/anton.woff?v=html20261227) format('woff');font-display:swap}
+<link rel="icon" href="art/icon.png?v=html20261227"><script>document.documentElement.classList.toggle("phone-lite",matchMedia("(max-width: 900px), (pointer: coarse) and (max-width: 1200px)").matches||new URLSearchParams(location.search).get("mobile")==="1");</script>
+<style>@font-face{font-family:Anton;src:url(fonts/anton.woff?v=html20261227) format('woff');font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/plex400.woff?v=html20261227) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(fonts/plex700.woff?v=html20261227) format('woff');font-weight:700;font-display:swap}
 :root{--k:#050507;--w:#f4f4f5;--g:#909090;--g2:#b9b9be;--l:#26262b;--r:#F00B1F;color-scheme:dark}
@@ -93,13 +94,61 @@ header{z-index:30}header.on{background:#000;border:0}nav a{white-space:nowrap}na
 @media(max-width:520px){#pf fieldset{grid-template-columns:1fr 1fr}}
 /* reduced motion: the same scenes as a plain page */
 .calm{scroll-behavior:auto}.calm *,.calm *:before{transition:none!important;animation:none!important}.calm #film{height:auto!important}.calm #stage{position:static;height:auto;overflow:visible}.calm #deal{position:relative;inset:auto;padding-block:90px}.calm .sc{position:relative;min-height:100vh;visibility:visible;border-bottom:1px solid var(--l)}.calm #fire,.calm #grain,.calm #bar{display:none}.calm #wbg figure:first-child{z-index:1}.calm #gm{position:relative;min-height:100vh}.calm #credits{position:relative;padding-top:90px}
+/* Lightweight phone layout. Desktop film remains unchanged. */
+#mobileSite{display:none}
+.phone-lite,.phone-lite body{scroll-behavior:auto!important;background:#09090b}
+.phone-lite #intro,.phone-lite #film,.phone-lite #bar,.phone-lite #nav,.phone-lite #menu{display:none!important}
+.phone-lite #top{position:relative;inset:auto;height:auto;min-height:60px;max-width:720px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:#080809;justify-content:flex-start;gap:12px;border-bottom:1px solid #222}
+.phone-lite #top .mark{display:flex;align-items:center;gap:10px}
+.phone-lite #mobileSite{display:block;max-width:720px;margin:0 auto;overflow:hidden;background:#09090b}
+.phone-lite *,.phone-lite *::before,.phone-lite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.phone-lite .m-hero{position:relative;min-height:440px;min-height:clamp(440px,72svh,620px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#080809}
+.phone-lite .m-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 45%;display:block;z-index:-2}
+.phone-lite .m-hero>img.m-cut{z-index:-1}
+.phone-lite .m-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 25%,#0005 48%,#070708ef 90%,#09090b 100%);pointer-events:none}
+.phone-lite .m-lead{width:100%;padding:22px 18px 22px;position:relative}
+.phone-lite .m-lead h1{margin:0;text-align:left;color:#fff;font:400 clamp(58px,13.5vw,86px)/.94 Anton,Impact,sans-serif;letter-spacing:-.035em;direction:ltr}
+.phone-lite .m-lead h1 span{display:block;color:#ef0e24}
+.phone-lite .m-lead p{font:700 19px/1.4 Plex,Tahoma,sans-serif;margin:15px 0 19px;color:#f3f3f3}
+.phone-lite .m-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone-lite .m-actions:has(> :only-child){grid-template-columns:1fr}
+.phone-lite .m-actions .btn{margin:0;min-height:50px;padding:8px 7px;font-size:14px;justify-content:center;text-align:center;white-space:normal;gap:6px}
+.phone-lite .m-actions svg{width:20px;height:20px;flex:none}
+.phone-lite .m-actions .m-line{color:#fff;background:#111;border:1px solid #555}
+.phone-lite .m-sections{padding:7px 18px 24px}
+.phone-lite .m-sections h2{font:700 24px/1.45 Plex,Tahoma,sans-serif;color:#fff;margin:0 0 16px}
+.phone-lite .m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.phone-lite .m-tile{aspect-ratio:1;min-height:132px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;text-align:right;background:#111114;border:1px solid #2b2b32;border-radius:14px;padding:15px 14px;color:#f3f3f3;font-family:Plex,Tahoma,sans-serif;box-shadow:none;position:relative;overflow:hidden;text-decoration:none;line-height:1.3;width:100%}
+.phone-lite .m-tile.m-open{border-color:#693039;background:linear-gradient(140deg,#1a1114,#101013 75%);cursor:pointer}
+.phone-lite .m-tile.m-open:active{background:#281418}
+.phone-lite .m-tile .m-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:11px;background:#242428;color:#a3a3aa}
+.phone-lite .m-tile.m-open .m-icon{color:#ff3848;background:#37151b}
+.phone-lite .m-icon svg{width:26px;height:26px;flex:none}
+.phone-lite .m-tile strong{font-size:clamp(14px,4.15vw,18px);color:#f0f0f3;font-weight:700;line-height:1.4}
+.phone-lite .m-tile.m-locked strong{color:#b6b6bd}
+.phone-lite .m-status{display:flex;align-items:center;gap:5px;color:#9b9ba3;font-size:12px;white-space:normal}
+.phone-lite .m-tile.m-open .m-status{color:#ff727d;font-weight:700}
+.phone-lite .m-status svg{height:12px;width:12px}
+.phone-lite .m-footer{padding:24px 18px 32px;border-top:1px solid #2a2a30;text-align:center;color:#b8b8bf}
+.phone-lite .m-footer b{font:400 21px/1.3 Anton,Impact,sans-serif;color:#fff;display:block;margin-bottom:8px;letter-spacing:.015em}
+.phone-lite .m-footer a{display:inline-block;margin:6px 7px;color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.phone-lite .m-footer small{display:block;font-size:11px;line-height:1.7;margin-top:12px}
+.phone-lite .m-room-media{max-width:100%;width:100%;display:block;border-radius:12px;background:#000;max-height:65vh}
+.phone-lite .m-room-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.phone-lite .m-room-actions .btn{min-width:0;padding:12px 8px;white-space:normal;text-align:center;justify-content:center;font-size:14px}
+.phone-lite .m-cast-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.phone-lite .m-cast-grid button{display:flex;flex-direction:column;gap:8px;padding:10px;background:#17171b;border:1px solid #333;border-radius:10px}
+.phone-lite .m-cast-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.phone-lite dialog{overscroll-behavior:contain}
+@media(max-width:350px){.phone-lite .m-tile{padding:10px;min-height:124px;gap:7px}.phone-lite .m-grid{gap:8px}.phone-lite .m-lead,.phone-lite .m-sections{padding-inline:12px}.phone-lite .m-actions .btn{font-size:12px}}
+
 </style></head>
 <body>
 <div id="intro" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="196" fill="none" stroke="#F00B1F" stroke-width="3" pathLength="1"/></svg><svg class="il" viewBox="0 0 1331 1494"><use href="#logo"/></svg><p dir="ltr">Everything Connects.</p></div>
 <a class="skip" href="#film" data-go="teaser">انتقل للمحتوى</a>
 <header id="top"><a class="mark" href="#film" data-go="title" aria-label="CIRCLE EVENTS، البداية"><svg viewBox="0 0 1331 1494" aria-hidden="true"><use href="#logo"/></svg><b>CIRCLE EVENTS</b></a><nav id="nav" aria-label="أقسام الموقع"></nav><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="القائمة"><i></i><i></i></button></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1331 1494"><path fill="currentColor" d="M682 0 L67 466 L0 1175 L255 1042 L699 1494 L1331 1121 L1077 810 L852 1006 L477 855 L493 631 L851 474 L1202 702 L1296 409 L972 168 L665 268 Z"/></symbol><symbol id="lock" viewBox="0 0 24 28"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M2 12h20v15H2z" fill="currentColor"/></symbol></svg>
-<main id="film"><div id="stage">
+<main id="mobileSite" hidden></main><main id="film"><div id="stage">
 <section class="sc" data-k="title" aria-label="CIRCLE EVENTS"><div class="box" id="hbox"><div class="plate"><span id="kb"><img src="art/key-back.webp?v=html20261227" alt="" width="1672" height="941"></span><s style="left:94.5%;top:42.5%;--s:17%"></s><s style="left:23%;top:53.6%;--s:20%;--d:2.4s"></s><span id="kn"><img src="art/key-noor.webp?v=html20261227" alt="شخصية من أنمي CIRCLE فوق سطح ببغداد" width="1672" height="941" fetchpriority="high"><s style="left:57.9%;top:27%;--s:1.5%;--d:1.2s"></s></span></div></div><div class="lead"><h1 dir="ltr"><span>CIRCLE</span><span>EVENTS</span></h1><p id="herop"></p><div id="cta"></div></div></section>
 <section class="sc" data-k="teaser" aria-label="مقطع من الأنمي"><div id="tv"></div></section>
 <section class="sc" data-k="cast" aria-label="الشخصيات"><div id="people"></div><div id="who1" aria-hidden="true"><b></b><span></span></div></section>
@@ -115,7 +164,7 @@ header{z-index:30}header.on{background:#000;border:0}nav a{white-space:nowrap}na
 <dialog id="reader" aria-label="قارئ المانغا"><div class="rb"><b id="rt"></b><span id="rn" aria-live="polite"></span><button id="rz" aria-pressed="false">تكبير</button><button id="rx">إغلاق</button></div><div id="rp"></div><button id="rnext" aria-label="الصفحة الجاية">‹</button><button id="rprev" aria-label="الصفحة السابقة">›</button><input id="rr" type="range" min="1" value="1" aria-label="رقم الصفحة"></dialog>
 <dialog id="who" aria-labelledby="wn"><div class="rb"><span id="wc"></span><button id="wx">إغلاق</button></div><div id="wb"><figure id="wf"></figure><div id="wi"><h2 id="wn"></h2><p id="wr"></p><div id="wg"></div></div></div><button id="wnext" aria-label="الشخصية الجاية">‹</button><button id="wprev" aria-label="الشخصية السابقة">›</button></dialog>
 <script>window.EV={live:true};
-window.ART={"art/w-creators.webp": "art/w-creators.webp", "art/w-youtube-f.webp": "art/w-youtube-f.webp", "art/s-events.webp": "art/s-events.webp", "art/s-youtubers.webp": "art/s-youtubers.webp", "art/s-studio.webp": "art/s-studio.webp", "art/w-manga.webp": "art/w-manga.webp", "art/w-games.webp": "art/w-games.webp", "art/w-anime.webp": "art/w-anime.webp", "art/w-anime-f.webp": "art/w-anime-f.webp", "art/w-youtube.webp": "art/w-youtube.webp", "art/s-store.webp": "art/s-store.webp", "art/s-youth.webp": "art/s-youth.webp", "art/w-manga-f.webp": "art/w-manga-f.webp"};</script><script src="js/content.js?v=creators-open-20261227"></script><script>
+window.ART={"art/w-creators.webp": "art/w-creators.webp", "art/w-youtube-f.webp": "art/w-youtube-f.webp", "art/s-events.webp": "art/s-events.webp", "art/s-youtubers.webp": "art/s-youtubers.webp", "art/s-studio.webp": "art/s-studio.webp", "art/w-manga.webp": "art/w-manga.webp", "art/w-games.webp": "art/w-games.webp", "art/w-anime.webp": "art/w-anime.webp", "art/w-anime-f.webp": "art/w-anime-f.webp", "art/w-youtube.webp": "art/w-youtube.webp", "art/s-store.webp": "art/s-store.webp", "art/s-youth.webp": "art/s-youth.webp", "art/w-manga-f.webp": "art/w-manga-f.webp"};</script><script src="js/content.js?v=mobile-lite-20261227"></script><script>
 'use strict';{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.documentElement.classList.toggle('calm',matchMedia('(prefers-reduced-motion:reduce)').matches);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wideQ=matchMedia('(min-width:900px)');
@@ -124,6 +173,7 @@ const day=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth
 const left=d=>Math.round((Date.parse(d)-Date.parse(day()))/864e5);
 const yt=u=>(String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||[])[1]||'';
 const D=window.CONTENT;
+const hit=()=>{},flush=()=>{};
 const SEC=D.sections,isOpen=k=>!!SEC.find(s=>s.key===k)?.open,shut=SEC.filter(s=>!s.open&&s.key!=='partners');
 const dm=d=>d.slice(8)+'.'+d.slice(5,7),when=x=>x.kind==='chapter'&&x.pages.length||x.kind==='episode'&&(x.url||x.video)?'هسه':x.date&&left(x.date)>=0?dm(x.date):'قريباً';
 const lock='<svg viewBox="0 0 24 28" aria-hidden="true"><use href="#lock"/></svg>',soon=s=>s.date&&left(s.date)>=0?`يفتح ${left(s.date)===0?'اليوم':left(s.date)===1?'باجر':dm(s.date)}`:'قريباً';
@@ -187,6 +237,45 @@ const I={anime:'<rect x="1.5" y="4" width="21" height="16" rx="1.5"/><path d="M5
 $('#herop').textContent='أنمي سيركل';
 $('#cta').innerHTML=(WA?`<a data-hit="wa:main" class="btn red" href="${WA}" target="_blank" rel="noopener">${wai}راسلنا واتساب</a>`:'<button class="btn red" data-go="partners">تعاون ويانا</button>')+`<button class="btn line" data-go="partners">${ic('sponsor')}الراعي الرسمي</button>`+(hasT?'<button class="btn line" data-go="teaser">شوف المقطع</button>':'');
 const wm=l=>`https://wa.me/${D.settings.whatsapp}?text=${encodeURIComponent(`مرحبا، أريد أتعاون وياكم بـ CIRCLE.\nنوع التعاون: ${l}`)}`,nice=n=>n.replace(/^964(\d{3})(\d{3})(\d{4})$/,'0$1 $2 $3');
+/* Phone-only list: no animation loop, no background art per section, no autoplay. */
+function initMobile(){
+ const m=$('#mobileSite');m.hidden=false;
+ const extraIcons={teaser:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',cast:'<circle cx="12" cy="8" r="3"/><path d="M5 20c0-4 3-7 7-7s7 3 7 7"/>',game:I.games,store:'<path d="M4 7h16l1 14H3L4 7zM8 7V5a4 4 0 0 1 8 0v2"/>',studio:'<rect x="3" y="7" width="14" height="13" rx="2"/><path d="m17 11 4-3v11l-4-3M3 7l5-4h12l-3 4"/>',youth:I.team,youtubers:I.creator,events:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m5 4h4m-4 4h4"/>',partners:I.sponsor};
+ const sym=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+(extraIcons[k]||I[k]||I.other)+'</svg>';
+ const names={teaser:'مقطع الأنمي',game:'سقوط بابل',partners:'التعاون والرعاية',anime:'الأنمي العراقي',manga:'المانغا العراقية',youtube:'قناة اليوتيوب'};
+ const all=['teaser','cast','anime','youtube','manga','creators','games','game','store','studio','youth','youtubers','events','partners'].map(sec).filter(Boolean).filter(s=>BIG.includes(s.key)||s.open);
+ const status=s=>s.open?'ادخل':soonY(s);
+ function tile(s){const name=esc(names[s.key]||s.name),on=!!s.open,inner='<span class="m-icon">'+sym(s.key)+'</span><strong>'+name+'</strong><span class="m-status">'+(on?status(s)+' <span aria-hidden="true">‹</span>':lock+esc(status(s)))+'</span>';
+  if(!on)return '<div class="m-tile m-locked" aria-label="'+name+'، '+esc(status(s))+'">'+inner+'</div>';
+  const y=s.key==='youtube'&&safe(D.settings.youtube);
+  if(y)return '<a class="m-tile m-open" href="'+esc(y)+'" target="_blank" rel="noopener">'+inner+'</a>';
+  return '<button class="m-tile m-open" data-m-room="'+esc(s.key)+'" type="button">'+inner+'</button>'}
+ const ig=safe(D.settings.instagram),y=isOpen('youtube')&&safe(D.settings.youtube),p=safe(D.settings.platform);
+ m.innerHTML='<section class="m-hero" aria-label="CIRCLE EVENTS"><img src="art/key-back.webp?v=html20261227" alt="" width="1672" height="941" fetchpriority="high"><img class="m-cut" src="art/key-noor.webp?v=html20261227" width="1672" height="941" fetchpriority="high" alt="نور، من أنمي سيركل في بغداد"><div class="m-lead"><h1>CIRCLE<span>EVENTS</span></h1><p>أنمي سيركل</p><div class="m-actions">'+(P?.open?(WA?'<a class="btn red" href="'+esc(WA)+'" target="_blank" rel="noopener">'+wai+'واتساب</a>':'<button class="btn red" data-m-room="partners">تعاون ويانا</button>')+'<button class="btn m-line" data-m-room="partners">'+sym('sponsor')+'الراعي الرسمي</button>':'<a class="btn red" href="#m-sections">استكشف الأقسام</a>')+'</div></div></section><section id="m-sections" class="m-sections" aria-label="أقسام الموقع"><h2>عالم سيركل</h2><div class="m-grid">'+all.map(tile).join('')+'</div></section><footer class="m-footer"><b>Everything Connects.</b>'+(ig?'<a href="'+esc(ig)+'" target="_blank" rel="noopener">إنستغرام</a>':'')+(y?'<a href="'+esc(y)+'" target="_blank" rel="noopener">يوتيوب</a>':'')+(p?'<a href="'+esc(p)+'" target="_blank" rel="noopener">منصة CIRCLE</a>':'')+'<small>CIRCLE EVENTS · موقع مستقل للفعاليات والمحتوى الإبداعي.</small></footer>';
+ $('#film').remove();$('#bar').remove();$('#intro').remove();$('.skip').href='#m-sections';$('.mark').href='#mobileSite';
+ // Build each detail dialog only when the visitor opens it.
+ B.teaser=L=>{const t=L.at(-1);if(!t)return '<div class="w"><h2>مقطع من الأنمي</h2><p>قريباً.</p></div>';const v=safe(t.video),u=safe(t.url),im=safe(t.img);return '<div class="w"><div class="h"><h2>'+esc(t.title)+'</h2><p>'+esc(t.sub)+'</p></div>'+(v?'<video class="m-room-media" controls playsinline preload="metadata" '+(im?'poster="'+esc(im)+'"':'')+' src="'+esc(v)+'" aria-label="'+esc(t.title)+'"></video>':u?'<a class="btn red" href="'+esc(u)+'" target="_blank" rel="noopener">شاهد المقطع</a>':im?'<img class="m-room-media" src="'+esc(im)+'" alt="'+esc(t.title)+'">':'')+'</div>'};
+ B.game=L=>{const x=L.at(-1);if(!x)return cards(sec('game'),L);return '<div class="w"><div class="h"><h2>'+esc(x.title)+'</h2><p>'+esc(x.num||'')+'</p></div>'+(safe(x.img)?'<img class="m-room-media" src="'+esc(x.img)+'" alt="'+esc(x.title)+'">':'')+'<p class="big">'+esc(x.sub)+'</p>'+(WA?'<a class="btn red" href="'+esc(wm('الانضمام لفريق لعبة سقوط بابل'))+'" target="_blank" rel="noopener">انضم للفريق</a>':'<button class="btn red" data-form="team">انضم للفريق</button>')+'</div>'};
+ B.partners=()=>'<div class="w"><h2>التعاون والرعاية</h2><p class="big">الباب مفتوح لكل التعاونات.</p><div class="m-room-actions">'+TY.map(([k,l])=>WA?'<a class="btn" href="'+esc(wm(l))+'" target="_blank" rel="noopener">'+esc(l)+'</a>':'<button class="btn" data-form="'+esc(k)+'">'+esc(l)+'</button>').join('')+'</div><button class="btn red" data-form="">أو اكتبلنا من هنا</button></div>';
+ B.cast=()=>'<div class="w"><h2>الشخصيات</h2>'+(PPL.length?'<div class="m-cast-grid">'+PPL.map((x,i)=>'<button data-w="'+i+'"><img src="'+esc(x.img)+'" loading="lazy" alt=""><b>'+esc(x.title)+'</b></button>').join('')+'</div>':'<p>قريباً.</p>')+'</div>';
+ if(P?.open)startForm();
+ const RD=$('#reader'),WH=$('#who');
+ $('#wx').onclick=()=>WH.close();$('#wnext').onclick=()=>person(wi+1);$('#wprev').onclick=()=>person(wi-1);
+ $('#rx').onclick=()=>RD.close();$('#rnext').onclick=()=>turn(1);$('#rprev').onclick=()=>turn(-1);
+ $('#rr').oninput=e=>{if(!R)return;const n=+e.target.value-1,d=n-pg;pg=spread(n)[0];page(d)};
+ $('#rz').onclick=()=>{const z=$('#rp').classList.toggle('zoom');$('#rz').setAttribute('aria-pressed',z)};
+ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.mRoom){room(d.mRoom)}
+  else if(d.read)read(d.read);else if(d.ep){ep=+d.ep;anime()}else if(b.id==='playv')anime(true);
+  else if('form' in d){if(!P?.open)return;const form=$('#form');if(d.form){const el=$('#pf input[value="'+d.form+'"]');if(el)el.checked=true}form.showModal()}
+  else if('w' in d&&PPL.length){WH.showModal();person(+d.w)}else if(d.p)big(d.p)
+ });
+ function dragPages(el,fn,off){let x=null,y=0;el.addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY});el.addEventListener('pointercancel',()=>x=null);el.addEventListener('pointerup',e=>{if(x===null||off()){x=null;return}const dx=e.clientX-x,dy=e.clientY-y;x=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))fn(dx>0?1:-1)})}
+ dragPages($('#rp'),turn,()=>!RD.open||!R||$('#rp').classList.contains('zoom'));dragPages($('#wf'),k=>person(wi+k),()=>!WH.open||!PPL.length);
+ document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const k=e.key==='ArrowLeft'?1:-1;if(RD.open&&R){e.preventDefault();turn(k)}else if(WH.open&&PPL.length){e.preventDefault();person(wi+k)}});
+}
+
+if(document.documentElement.classList.contains("phone-lite")){initMobile()}else{
 $('#pcta').innerHTML=P.open?`<p>الباب مفتوح لكل التعاونات. اختار النوع ${WA?'ويفتح الواتساب':'واكتبلنا'}.</p><div id="kinds">${TY.filter(([k])=>k!=='team').map(([k,l])=>WA?`<a data-hit="wa:${k}" href="${wm(l)}" target="_blank" rel="noopener">${ic(k)}<b>${l}</b></a>`:`<button data-form="${k}">${ic(k)}<b>${l}</b></button>`).join('')}</div><div class="alt">${WA?`<a data-hit="wa:main" href="${WA}" target="_blank" rel="noopener" dir="ltr">${esc(nice(D.settings.whatsapp))}</a>`:''}<button data-form="">أو اكتبلنا من هنا</button></div>`:`<button class="lkb" id="plk">${lock}<span>${soon(P)}</span></button>`;if(P.open)startForm();
 if(GM)$('#gm').innerHTML=`<img src="${esc(safe(GM.img))}" alt="${esc(GM.title)}"><div><h2>${esc(GM.title)}</h2>${GM.num?`<b>${esc(GM.num)}</b>`:''}<p>${esc(GM.sub)}</p>${WA?`<a class="btn red" data-hit="wa:team" href="${wm('الانضمام لفريق لعبة سقوط بابل')}" target="_blank" rel="noopener">${ic('team')}انضم للفريق</a>`:'<button class="btn red" data-form="team">انضم للفريق</button>'}</div>`;
 people();/* pictures cut into depth layers, with their lamps: left %, top %, size %, delay */
@@ -214,7 +303,7 @@ let full=false;function clip(f){if(!hasT)return;full=f;const v=safe(TE.video),y=
  else if(v){el.innerHTML=`<video src="${esc(v)}" poster="${esc(safe(TE.img))}" playsinline ${f?'controls':'muted loop preload="none"'} aria-label="${esc(TE.title)}"></video>${f?'':cap}`;const q=el.firstChild;q.muted=!f;if(f){q.play().catch(()=>{});q.focus({preventScroll:true});q.onended=()=>{clip(false);roll()}}}else el.innerHTML=`<img src="${esc(safe(TE.img)||window.ART['art/w-anime.webp'])}" alt="">${cap}`}clip(false);
 const roll=()=>{const q=$('#tv video');if(!q||calm)return;const on=scenes[cur]?.k==='teaser';if(on&&q.paused&&!full)q.play().catch(()=>{});if(!on&&!q.paused)q.pause();if(!on&&full){clip(false)}};
 /* ---------- numbers for the dashboard: what was seen, never who saw it ---------- */
-const hit=()=>{},flush=()=>{};
+
 /* ---------- opening: once a visit, any touch or key skips it ---------- */
 let seen=calm;try{seen=seen||sessionStorage.getItem('ev-in');sessionStorage.setItem('ev-in','1')}catch(_){}if(seen||location.hash)document.documentElement.classList.add('seen');const skip=()=>document.documentElement.classList.add('seen');$('#intro').addEventListener('click',skip);addEventListener('keydown',skip,{once:true});addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
 let cur=0,wx=-1,cx1=-1;const pick=i=>{if(i===cx1||!PPL[i])return;cx1=i;[...$('#people')?.children||[]].forEach((b,k)=>b.classList.toggle('now',k===i));const w=$('#who1');if(w){w.children[0].textContent=PPL[i].title;w.children[1].textContent=PPL[i].sub;w.classList.remove('sw');void w.offsetWidth;w.classList.add('sw')}};
@@ -249,6 +338,6 @@ if(!calm){addEventListener('scroll',kick,{passive:true});addEventListener('resiz
 }
 addEventListener('resize',()=>{if(RD.open)page(0)});
 }
-
+}
 </script>
 </body></html>
