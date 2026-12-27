@@ -1,1 +1,0 @@
-window.EV={live:true};
