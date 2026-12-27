@@ -46,7 +46,7 @@ window.CONTENT={
     {
       "key": "creators",
       "name": "صنّاع المحتوى",
-      "open": 1,
+      "open": 0,
       "hint": "ناس عدها شي تكوله.",
       "date": ""
     },
