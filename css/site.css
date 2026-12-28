@@ -31,7 +31,9 @@ dialog{background:#0d0d10;color:#fff;border:0;margin:auto;padding:0;width:min(10
 /* Original artwork: every landscape keeps its matching foreground layer. */
 .media-top .card-bg,.media-top .card-figure{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 43%}
 .media-top .card-bg{z-index:0}.media-top .card-figure{z-index:1;pointer-events:none}.media-top .card-overlay{z-index:2}.media-top .card-top,.media-top .card-en{z-index:3}
-.card-anime .media-top>img,.card-cast .media-top>img{object-position:28% 44%}
+.card-anime .media-top>img{object-position:28% 44%}
+.card-cast .media-top>img{object-position:center 42%}
+.card-cast .card-overlay{background:linear-gradient(0deg,#08080bd9 0%,#08080b08 48%,#08080b55 100%)}
 .card-youtube .media-top>img{object-position:78% 45%}
 .card-manga .media-top>img{object-position:86% 40%}
 .card-anime .card-overlay,.card-manga .card-overlay,.card-youtube .card-overlay{background:linear-gradient(0deg,#08080bcc 0%,#08080b08 45%,#08080b55 100%)}
