@@ -8,6 +8,28 @@ const yt=u=>(String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||
 const D=window.CONTENT;
 if(!D||!Array.isArray(D.sections)||!Array.isArray(D.items)) throw Error("المحتوى غير متاح");
 D.items=D.items.filter(x=>!x.hidden);
+// Optional anonymous analytics; inactive until the owner publishes a Google Apps Script endpoint.
+// Never sends names, IP addresses, page query strings, user agents or the private stats key.
+(function circleVisit(){
+  const endpoint=String(D?.settings?.analyticsEndpoint||'');
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint))return;
+  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true)return;
+  const page=document.body.dataset.page||'home';
+  if(!['home','world','partners','circle'].includes(page))return;
+  const makeId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  const cachedId=(storage,name)=>{
+    try{const old=storage.getItem(name);if(/^[a-f0-9]{32}$/.test(old||''))return old;
+      const id=makeId();storage.setItem(name,id);return id;}catch(_){return makeId();}
+  };
+  try{
+    const visitor=cachedId(localStorage,'circle_anon_browser');
+    const session=cachedId(sessionStorage,'circle_anon_session');
+    const body=new URLSearchParams({action:'pageview',site:'circle-events',page,visitor,session});
+    // No response data, cookies, or credentials are needed by the public site.
+    fetch(endpoint,{method:'POST',body,mode:'no-cors',credentials:'omit',keepalive:true}).catch(()=>{});
+  }catch(_){}
+})();
+
 const hit=()=>{},flush=()=>{};
 const SEC=D.sections,isOpen=k=>!!SEC.find(s=>s.key===k)?.open,shut=SEC.filter(s=>!s.open&&s.key!=='partners');
 const dm=d=>d.slice(8)+'.'+d.slice(5,7),when=x=>x.kind==='chapter'&&x.pages.length||x.kind==='episode'&&(x.url||x.video)?'هسه':x.date&&left(x.date)>=0?dm(x.date):'قريباً';
